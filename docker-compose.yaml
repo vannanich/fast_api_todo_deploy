@@ -1,0 +1,17 @@
+
+services:
+  todo-db:
+    image: mongo:8.2
+    container_name: todo-db
+    restart: unless-stopped
+    ports:
+      - ${MONGO_PORT}:27017
+    environment:
+      # - MONGO_INITDB_ROOT_USERNAME=todo
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_USERNAME}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_PASSWORD}  
+    volumes:
+      - todo-data:/data/db
+
+volumes:
+  todo-data:
